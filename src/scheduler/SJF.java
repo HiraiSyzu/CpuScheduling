@@ -14,10 +14,13 @@ public class SJF {
         while (!remaining.isEmpty()) {
             Process bestProcess = null;
             int bestBurst= Integer.MAX_VALUE;
-
             for (Process p : remaining) {
                 if (p.getArrivalTime() <= currentTime) {
-                    if (p.getBurstTime() < bestBurst) {
+                    if (bestProcess == null
+                            || p.getBurstTime() < bestBurst
+                            || p.getBurstTime() == bestBurst
+                    && p.getArrivalTime() < bestProcess.getArrivalTime()) {
+
                         bestBurst = p.getBurstTime();
                         bestProcess = p;
                     }
