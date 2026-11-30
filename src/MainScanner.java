@@ -54,7 +54,7 @@ public class MainScanner {
             System.out.println("[4] Priority Scheduling (PRI - Preemptive - with priority number)");
             System.out.println("[5] Exit");
             // read user input
-            int choice = readInt(sc, "Enter your choice (0-5): \t");
+            int choice = readInt(sc, "Enter your choice (1-5): \t");
 
             switch (choice) {
                 case 1 -> new FCFS().schedule(copyOf(processes));// Call FCFS

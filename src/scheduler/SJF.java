@@ -49,9 +49,9 @@ public class SJF {
             bestProcess.setWaitingTime(waitingTime);
             bestProcess.setTurnaroundTime(turnaroundTime);
 
-            // Adding process to executionOrder
+            // Adding bestProcess to executionOrder
             executionOrder.add(bestProcess);
-            // Set finishTime at currentTime
+            // Set finishTime as currentTime
             currentTime = finishTime;
             // Remove bestProcess in remainingProcess
             remaining.remove(bestProcess);
