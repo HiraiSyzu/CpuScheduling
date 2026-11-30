@@ -18,7 +18,6 @@ public class RR {
         Queue<Process> readyQueue = new LinkedList<>(); // Create empty Queue to hold Process class obj and pass it to readyQueue
         int currentTime = 0; //set currentTime to default value
         int lastIndex = 0; // assign a pointer sorted to arrival list
-        Process unfinished = null;
         List<String> labels = new LinkedList<>(); // for Gantt Chart "P1", "P2"
         List<Integer> times = new LinkedList<>(); // Finish time of each slice
         List<Process> timeline = new LinkedList<>();
@@ -30,17 +29,34 @@ public class RR {
                     .getArrivalTime() <= currentTime) {
                 readyQueue.add(processes.get(lastIndex++));
             }
-            // if unfinished isn't null
-            if (unfinished != null) {
-                readyQueue.add(unfinished);
-                unfinished = null;
-            }
             // if nothing ready: jump to the next arrival
             if (readyQueue.isEmpty()) {
                 currentTime = processes.get(lastIndex).getArrivalTime();
                 labels.add("Idle");
                 times.add(currentTime);
                 continue;
+            }
+            // Run one slice
+            Process p = readyQueue.poll();
+            int leftProcesses = remaining.get(p);
+
+            if (leftProcesses == p.getBurstTime()) {
+                p.setStartTime(currentTime); // first run
+            }
+            int slice = Math.min(quantumSlice, leftProcesses);
+            currentTime += slice;
+            remaining.put(p, leftProcesses - slice);
+            labels.add(p.getPid());
+            times.add(currentTime);
+
+            // Finish it, or hold it for the next round
+            if (leftProcesses > slice) {
+                readyQueue.add(p);
+            } else {
+                p.setFinishTime(currentTime); // pass currentTime val to finishTime
+                p.setTurnaroundTime(currentTime - p.getArrivalTime()); // pass currentTime val and subtract to arrivalTime then pass to TurnaroundTime
+                p.setWaitingTime(p.getTurnaroundTime() - p.getBurstTime());
+                timeline.add(p);
             }
         }
         // Call Display methods
