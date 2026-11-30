@@ -51,16 +51,16 @@ public class MainScanner {
             System.out.println("[1] First-Come, First-Served (FCFS - Non-preemptive)");
             System.out.println("[2] Shortest Job First, (SJF - Non-preemptive)");
             System.out.println("[3] Round Robin, (RR - Preemptive with quantum slice)");
-            System.out.println("[4] Priority Scheduling, (PRI - Preemptive - with priority number)");
+            System.out.println("[4] Priority Scheduling (PRI - Preemptive - with priority number)");
             System.out.println("[5] Exit");
             // read user input
-            int choice = readInt(sc, "Enter your choice (0-4): \t");
+            int choice = readInt(sc, "Enter your choice (0-5): \t");
 
             switch (choice) {
                 case 1 -> new FCFS().schedule(copyOf(processes));// Call FCFS
-                case 2 -> new SJF().schedule(copyOf(processes));// Call FCFS\
+                case 2 -> new SJF().schedule(copyOf(processes));// Call SJF
                 // add more cases for 3 4 and exit
-                case 4 -> {
+                case 5 -> {
                     return;
                 }
                 default -> System.out.print("Invalid Choice");
