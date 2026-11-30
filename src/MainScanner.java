@@ -31,17 +31,35 @@ public class MainScanner {
     }
     private static List<Process> readProcesses(Scanner sc) {
             List<Process> processes = new ArrayList<>();
-            int count = readInt(sc, "How many Processes? \t");
+
+            int count;
+            do {
+                count = readInt(sc, "How many Processes? \t");
+                if (count < 1) {
+                    System.out.println("Number of processes must be at least 1.");
+                }
+            }while (count < 1);
         for (int i = 1; i <= count; i++) {
             System.out.println("\nProcess " + i);
             String pid = "P" + i;
 
-            // arrival and burst time
-            int arrival = readInt(sc, "Arrival time: \t");
-            int burst = readInt(sc, "Burst time: \t");
-            int priority = readInt(sc, "Priority: \t");
+            // arrival and burst time (negative value error handling)
+            int arrival;
+            do {
+                arrival = readInt(sc, "Arrival time: \t");
+                if (arrival < 0) {
+                    System.out.println("Arrival time cannot be negative.");
+                }
+            } while (arrival < 0);
+            int burst;
+            do {
+                burst = readInt(sc, "Burst time: \t");
+                if (burst < 1) {
+                    System.out.println("Burst time must be at least 1.");
+                }
+            }while (burst < 1);
             // add pid,arrival, and burst in List
-            processes.add(new Process(pid, arrival, burst, priority));
+            processes.add(new Process(pid, arrival, burst, 0));
         }
         return processes;
     }
@@ -62,14 +80,32 @@ public class MainScanner {
                 case 1 -> new FCFS().schedule(copyOf(processes));// Call FCFS Scheduling
                 case 2 -> new SJF().schedule(copyOf(processes));// Call SJF Scheduling
                 case 3 -> {
-                    int quantumSlice = readInt(sc, "Enter Quantum: ");
+                    int quantumSlice;
+                    do {
+                        quantumSlice = readInt(sc,  "Enter Quantum: ");
+                        if (quantumSlice < 1) {
+                            System.out.println("Quantum must be at least 1.");
+                        }
+                    } while(quantumSlice < 1);
                     new RR().schedule(copyOf(processes), quantumSlice); // Call Round Robin (With Quantum Slice)
                 }
-                case 4 -> new Priority().schedule(copyOf(processes)); // Call Priority Scheduling
+                case 4 -> {
+                    for (Process p : processes) {
+                        int priority;
+                        do {
+                            priority = readInt(sc, "Priority for " + p.getPid() + ": ");
+                            if (priority < 0) {
+                                System.out.println("Priority cannot be negative.");
+                            }
+                        } while (priority < 0);
+                        p.setPriority(priority);
+                    }
+                    new Priority().schedule(copyOf(processes)); // Call Priority Scheduling
+                }
                 case 5 -> {
                     return;
                 }
-                default -> System.out.print("Invalid Choice");
+                default -> System.out.println("Invalid Choice\n");
             }
         }
     }

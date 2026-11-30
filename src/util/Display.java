@@ -67,4 +67,7 @@ public class Display {
         System.out.println(bars);
         System.out.println(timeRow);
     }
+    public static void displayHeader(String algoName) {
+        System.out.println("\n====== " + algoName + " ======");
+    }
 }

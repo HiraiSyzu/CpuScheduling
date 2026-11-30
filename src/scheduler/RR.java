@@ -1,7 +1,6 @@
 package scheduler;
 import model.Process;
 import util.Display;
-
 import java.util.*;
 
 public class RR {
@@ -10,7 +9,7 @@ public class RR {
         // Sort list by arrival time
         processes = new ArrayList<>(processes);
         processes.sort(Comparator.comparingInt(Process::getArrivalTime));
-
+        Display.displayHeader("Round Robin(RR)");
         Map<Process, Integer> remaining = new HashMap<>(); // Store copy of burst times
         for (Process p : processes) {
             remaining.put(p, p.getBurstTime());
@@ -23,6 +22,12 @@ public class RR {
         List<Process> timeline = new LinkedList<>();
         Process unfinished = null;
         times.add(0); // Process start at 0
+
+        // Error handling for 0 nor negative value of quantumSlice
+        if (quantumSlice <= 0) {
+            System.out.println("Quantum must be greater than 0.");
+            return;
+        }
         // loop for unfinished processes remain or if readyQueue not empty
         while (timeline.size() < processes.size()) {
             // add new arrival first, then the unfinished process

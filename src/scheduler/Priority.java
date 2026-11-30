@@ -13,6 +13,7 @@ public class Priority {
         int currentTime = 0;
         List<model.Process> executionOrder = new ArrayList<>();
         List<model.Process> remaining = new ArrayList<>(processes);
+        Display.displayHeader("Priority");
 
         while (!remaining.isEmpty()) {
             model.Process bestProcess = null;

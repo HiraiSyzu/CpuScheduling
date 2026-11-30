@@ -6,11 +6,11 @@ import java.util.List;
 
 public class SJF {
     // Shortest Job First - Non-preemptive
-    // Constructor
     public void schedule(List<Process> processes) {
         int currentTime = 0;
         List<Process> executionOrder = new ArrayList<>();
         List<Process> remaining = new ArrayList<>(processes);
+        Display.displayHeader("SJF");
 
         while (!remaining.isEmpty()) {
             Process bestProcess = null;

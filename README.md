@@ -1,109 +1,126 @@
-# CPU Scheduling — FCFS
+# CPU Scheduling Simulator
 
-Terminal-based First Come, First Served (FCFS) CPU scheduling.
+Console-based CPU scheduling simulator in Java. Supports four algorithms on
+the same input, with per-process timing, averages, and text Gantt charts.
+
+## Algorithms
+
+- [x] First-Come, First-Served (FCFS) — non-preemptive
+- [x] Shortest Job First (SJF) — non-preemptive
+- [x] Round Robin (RR) — preemptive, with quantum slice
+- [x] Priority (PRI) — non-preemptive, with priority number
+
 ## Features
-- FCFS (non-preemptive) scheduling
-- SJF - Shortest Job First (Non-preemptive) scheduling
-- Handles CPU idle gaps
+
+- Menu-driven: enter processes once, run any algorithm without re-entering
+- Per-run isolation via `copyOf` — schedulers never mutate shared input
+- CPU idle gaps shown in Gantt
 - Per-process start, finish, waiting, turnaround
 - Average waiting and turnaround times
-- Text Gantt chart
-- Two entry points: `Main` (hardcoded) and `MainScanner` (interactive, with input validation)
-- Auto-generated PIDs in the Scanner version
+- Input validation (letters, zero/negative values re-prompt)
+- Auto-generated PIDs (`P1`, `P2`, ...)
 
 ## Structure
 src/
-├── Main.java # hardcoded demo
-├── MainScanner.java # interactive input
-├── model/Process.java # process data
-└── scheduler/FCFS.java # FCFS logic + output
+├── MainScanner.java # entry point, menu, input validation
+├── model/
+│ └── Process.java # pid, arrival, burst, priority + computed times
+├── scheduler/
+│ ├── FCFS.java
+│ ├── SJF.java
+│ ├── RR.java
+│ └── Priority.java
+└── util/
+└── Display.java # table, averages, Gantt (single + slices)
 
 text
 
 ## How to Run
+
 Compile:
 ```bash
-javac src/model/Process.java src/scheduler/FCFS.java src/Main.java src/MainScanner.java
-Hardcoded demo:
+javac -d out src/model/*.java src/scheduler/*.java src/util/*.java src/MainScanner.java
+Run:
 
 bash
-java -cp src Main
-Interactive:
+java -cp out MainScanner
+Or run MainScanner directly from your IDE.
 
-bash
-java -cp src MainScanner
-Sample Output
-text
-PID      Arrival    Burst    Start    Finish   Waiting    Turnaround
-P1       0          5        0        5        0          5
-P2       1          3        5        8        4          7
-P3       2          8        8        16       6          14
+Usage
+Enter the number of processes (≥ 1).
 
-Average Waiting Time: 8.20 ms
-Average Turnaround Time: 13.00 ms
+For each process, enter arrival time (≥ 0) and burst time (≥ 1).
 
-| P1 | P2 | P3 |
-0    5    8    16
-Notes
-FCFS orders by arrival time, not input order.
+Pick an algorithm from the menu:
 
+1 FCFS
+
+2 SJF
+
+3 RR — prompts for quantum (≥ 1)
+
+4 Priority — prompts for priority per process (≥ 0, lower = higher)
+
+5 Exit
+
+The scheduler prints a header, table, averages, and Gantt chart.
+
+Menu loops — run another algorithm on the same input, or exit.
+
+Each run operates on a fresh copy of the original process list.
+
+Algorithm Notes
+FCFS — Non-preemptive
+Orders by arrival time. Runs each process to completion in arrival order.
 Equal arrivals keep input order (stable sort).
 
-Branches
-main — stable
+SJF — Non-preemptive
+Picks shortest burst among arrived processes. Tie → earlier arrival → input order.
+Idle gaps shown as Idle blocks.
 
-proto — development
+RR — Preemptive
+Each process runs for at most quantum time units, then goes to the back of
+the ready queue. Preempted process is requeued after new arrivals are
+admitted — preserves correct RR ordering. Gantt shows multiple slices per
+process.
+
+Priority — Non-preemptive
+Picks highest priority among arrived processes. Lower number = higher priority.
+Tie → earlier arrival → input order. Runs to completion (no preemption).
+
+Example
+Input: P1(0,5), P2(1,3), P3(2,1), P4(3,4)
+
+Algorithm	Order	Avg Wait	Avg Turnaround
+FCFS	P1, P2, P3, P4	4.00	7.25
+SJF	P1, P3, P2, P4	3.50	6.75
+RR (q=2)	P1, P2, P3, P1, P4, P2, P1, P4	5.00	8.25
+Priority (p: 2,1,4,3)	P1, P2, P4, P3	4.75	8.00
+Notes
+All times in milliseconds (ms)
+
+PIDs auto-generated as P1, P2, ... in input order
+
+Priority direction: lower = higher (priority 1 beats priority 5)
+
+Schedulers mutate their own copy — original input stays clean between runs
 
 text
 
-### 🔁 Then
+---
+
+## Commit
+
 ```bash
 git add README.md
-git commit -m "Add project README"
-git push origin proto
-Then merge:
+git commit -m "docs: rewrite README for all four schedulers
+
+- Replace FCFS-only README with full project docs
+- Document FCFS, SJF, RR, Priority
+- Update structure (RR, Priority, util/Display)
+- Add usage, validation, and example comparison table
+- Remove stale Main.java and branch references"
+Then push:
 
 bash
-git checkout main && git pull origin main && git merge proto && git push origin main && git checkout proto
-
-## SJF (Shortest Job First) — Non-preemptive
-
-Picks the process with the **shortest burst time** among those that have
-already arrived. Once a process starts, it runs to completion — a shorter
-job arriving later does **not** interrupt it.
-
-### Selection rule
-At each scheduling point, from the set of processes with `arrivalTime <= currentTime`:
-1. Pick the one with the **smallest burst time**.
-2. Tie on burst → pick the one with the **earlier arrival time**.
-3. Tie on both → pick the one earlier in the input list.
-
-### Idle handling
-If no process has arrived yet, `currentTime` jumps to the earliest
-arrival time among the remaining processes. This idle gap is shown as
-an `Idle` block in the Gantt chart.
-
-### Timing formulas
-- `startTime = max(currentTime, arrivalTime)`
-- `finishTime = startTime + burstTime`
-- `waitingTime = startTime - arrivalTime`
-- `turnaroundTime = finishTime - arrivalTime`
-
-### Example
-
-Input:
-| PID | Arrival | Burst |
-|-----|---------|-------|
-| P1  | 0       | 5     |
-| P2  | 3       | 2     |
-| P3  | 1       | 2     |
-
-Execution order: **P1 → P3 → P2**
-- P2 and P3 both have burst 2, but P3 arrived earlier (1 vs 3), so P3 runs first.
-- Averages: waiting 2.67, turnaround 5.67.
-
-### Implementation
-- File: `src/scheduler/SJF.java`
-- Uses `copyOf(...)` from `MainScanner` so the original process list is
-  never mutated between menu runs.
-- Display output is handled by `util.Display`.
+git push origin main

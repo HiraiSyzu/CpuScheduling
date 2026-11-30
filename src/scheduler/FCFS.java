@@ -8,6 +8,7 @@ public class FCFS {
     // First Come, First-Served Scheduling
     public void schedule(List<Process> processes) {
         // Sort List by arrival time
+        Display.displayHeader("FCFS");
         processes.sort(Comparator.comparingInt(Process::getArrivalTime));
         // Track currentTime
         int currentTime = 0;
@@ -21,11 +22,11 @@ public class FCFS {
             - store it on local var (start)
              */
             int start = Math.max(currentTime, p.getArrivalTime());
-            // Step 2: finish - start + burst = store in local var finish
+            // Step 2: finish = start + burst time
             int finish = start + p.getBurstTime();
-            // Step 3: waiting - start - getBurstTime() = store in local var waiting
+            // Step 3: waiting = start - arrival time
             int waiting = start - p.getArrivalTime();
-            // Step 4: turnaround - finish - getArrivalTime() = store in local var turnaround
+            // Step 4: turnaround = finish - arrival time
             int turnaround = finish - p.getArrivalTime();
 
             // Step 5: push four values onto process via setters
