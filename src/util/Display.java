@@ -31,8 +31,8 @@ public class Display {
         double averageTurnaroundTime = sumTurnaroundTime / (double) processes.size();
 
         // Step 13: Display (print) the average time
-        System.out.printf("\nAverage Waiting Time: %.2f seconds%n", averageWaitingTime);
-        System.out.printf("Average Turnaround Time: %.2f seconds%n", averageTurnaroundTime);
+        System.out.printf("\nAverage Waiting Time: %.2f ms%n", averageWaitingTime);
+        System.out.printf("Average Turnaround Time: %.2f ms%n", averageTurnaroundTime);
     }
     public static void displayGanttChart(List<Process> processes) {
         // declare lastFinishedTime var set = 0

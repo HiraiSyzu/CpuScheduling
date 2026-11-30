@@ -9,12 +9,14 @@ public class Process {
     private int finishTime;
     private int waitingTime;
     private int turnaroundTime;
+    private int priority;
 
     // Constructor
-    public Process(String pid, int arrival, int burst) {
+    public Process(String pid, int arrival, int burst, int priority) {
         this.pid = pid;
         this.arrivalTime = arrival;
         this.burstTime = burst;
+        this.priority = priority;
     }
     // Getter and setters for all fields
 
@@ -59,5 +61,11 @@ public class Process {
     }
     public void setTurnaroundTime(int turnaroundTime) {
         this.turnaroundTime = turnaroundTime;
+    }
+    public int getPriority(){
+        return priority;
+    }
+    public void setPriority(int priority) {
+        this.priority = priority;
     }
 }

@@ -5,7 +5,7 @@ import util.Display;
 import java.util.*;
 
 public class RR {
-    // Round Robin(RR) process
+    // Round Robin(RR) Scheduling - Preemptive
     public void schedule(List<Process> processes, int quantumSlice) {
         // Sort list by arrival time
         processes = new ArrayList<>(processes);

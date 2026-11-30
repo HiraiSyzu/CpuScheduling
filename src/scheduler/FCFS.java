@@ -5,6 +5,7 @@ import util.Display;
 import java.util.List;
 import java.util.Comparator;
 public class FCFS {
+    // First Come, First-Served Scheduling
     public void schedule(List<Process> processes) {
         // Sort List by arrival time
         processes.sort(Comparator.comparingInt(Process::getArrivalTime));

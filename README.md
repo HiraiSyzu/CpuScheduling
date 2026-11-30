@@ -39,8 +39,8 @@ P1       0          5        0        5        0          5
 P2       1          3        5        8        4          7
 P3       2          8        8        16       6          14
 
-Average Waiting Time: 8.20 seconds
-Average Turnaround Time: 13.00 seconds
+Average Waiting Time: 8.20 ms
+Average Turnaround Time: 13.00 ms
 
 | P1 | P2 | P3 |
 0    5    8    16

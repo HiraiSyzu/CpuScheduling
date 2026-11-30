@@ -1,11 +1,11 @@
 package scheduler;
 import model.Process;
 import util.Display;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class SJF {
+    // Shortest Job First - Non-preemptive
     // Constructor
     public void schedule(List<Process> processes) {
         int currentTime = 0;

@@ -1,5 +1,6 @@
 import model.Process;
 import scheduler.FCFS;
+import scheduler.Priority;
 import scheduler.SJF;
 import scheduler.RR;
 import java.util.InputMismatchException;
@@ -38,8 +39,9 @@ public class MainScanner {
             // arrival and burst time
             int arrival = readInt(sc, "Arrival time: \t");
             int burst = readInt(sc, "Burst time: \t");
+            int priority = readInt(sc, "Priority: \t");
             // add pid,arrival, and burst in List
-            processes.add(new Process(pid, arrival, burst));
+            processes.add(new Process(pid, arrival, burst, priority));
         }
         return processes;
     }
@@ -51,19 +53,19 @@ public class MainScanner {
             System.out.println("[1] First-Come, First-Served (FCFS - Non-preemptive)");
             System.out.println("[2] Shortest Job First, (SJF - Non-preemptive)");
             System.out.println("[3] Round Robin, (RR - Preemptive with quantum slice)");
-            System.out.println("[4] Priority Scheduling (PRI - Preemptive - with priority number)");
+            System.out.println("[4] Priority Scheduling (PRI - Non-Preemptive - with priority number)");
             System.out.println("[5] Exit");
             // read user input
             int choice = readInt(sc, "Enter your choice (1-5): \t");
 
             switch (choice) {
-                case 1 -> new FCFS().schedule(copyOf(processes));// Call FCFS
-                case 2 -> new SJF().schedule(copyOf(processes));// Call SJF
+                case 1 -> new FCFS().schedule(copyOf(processes));// Call FCFS Scheduling
+                case 2 -> new SJF().schedule(copyOf(processes));// Call SJF Scheduling
                 case 3 -> {
                     int quantumSlice = readInt(sc, "Enter Quantum: ");
-                    new RR().schedule(copyOf(processes), quantumSlice);
+                    new RR().schedule(copyOf(processes), quantumSlice); // Call Round Robin (With Quantum Slice)
                 }
-                // add more cases for 3 4 and exit
+                case 4 -> new Priority().schedule(copyOf(processes)); // Call Priority Scheduling
                 case 5 -> {
                     return;
                 }
@@ -74,7 +76,7 @@ public class MainScanner {
     private static List<Process> copyOf(List<Process> originalValue) {
             List<Process> copy = new ArrayList<>();
             for (Process p : originalValue) {
-                copy.add(new Process(p.getPid(), p.getArrivalTime(), p.getBurstTime())); // add pid, arrivalTime, burstTime
+                copy.add(new Process(p.getPid(), p.getArrivalTime(), p.getBurstTime(), p.getPriority())); // add pid, arrivalTime, burstTime
             }
             return copy; // return copy list
     }
