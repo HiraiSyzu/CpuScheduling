@@ -1,9 +1,9 @@
 # CPU Scheduling — FCFS
 
-Terminal-based First Come First Serve (FCFS) CPU scheduling simulator in Java.
-
+Terminal-based First Come, First Served (FCFS) CPU scheduling.
 ## Features
 - FCFS (non-preemptive) scheduling
+- SJF - Shortest Job First (Non-preemptive) scheduling
 - Handles CPU idle gaps
 - Per-process start, finish, waiting, turnaround
 - Average waiting and turnaround times
@@ -65,3 +65,45 @@ Then merge:
 
 bash
 git checkout main && git pull origin main && git merge proto && git push origin main && git checkout proto
+
+## SJF (Shortest Job First) — Non-preemptive
+
+Picks the process with the **shortest burst time** among those that have
+already arrived. Once a process starts, it runs to completion — a shorter
+job arriving later does **not** interrupt it.
+
+### Selection rule
+At each scheduling point, from the set of processes with `arrivalTime <= currentTime`:
+1. Pick the one with the **smallest burst time**.
+2. Tie on burst → pick the one with the **earlier arrival time**.
+3. Tie on both → pick the one earlier in the input list.
+
+### Idle handling
+If no process has arrived yet, `currentTime` jumps to the earliest
+arrival time among the remaining processes. This idle gap is shown as
+an `Idle` block in the Gantt chart.
+
+### Timing formulas
+- `startTime = max(currentTime, arrivalTime)`
+- `finishTime = startTime + burstTime`
+- `waitingTime = startTime - arrivalTime`
+- `turnaroundTime = finishTime - arrivalTime`
+
+### Example
+
+Input:
+| PID | Arrival | Burst |
+|-----|---------|-------|
+| P1  | 0       | 5     |
+| P2  | 3       | 2     |
+| P3  | 1       | 2     |
+
+Execution order: **P1 → P3 → P2**
+- P2 and P3 both have burst 2, but P3 arrived earlier (1 vs 3), so P3 runs first.
+- Averages: waiting 2.67, turnaround 5.67.
+
+### Implementation
+- File: `src/scheduler/SJF.java`
+- Uses `copyOf(...)` from `MainScanner` so the original process list is
+  never mutated between menu runs.
+- Display output is handled by `util.Display`.
