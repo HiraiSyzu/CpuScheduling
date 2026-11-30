@@ -11,16 +11,10 @@ import java.util.List;
  */
 public class MainScanner {
         public static void main(String[] args) {
-            List<Process> processes = new ArrayList<>();
-            Scanner sc = new Scanner(System.in);
-            // Call FCFS
-            FCFS fcfs = new FCFS();
-            fcfs.schedule(processes);
-
-            // Call SJF
-            SJF sjf = new SJF();
-            sjf.schedule(processes);
-
+            Scanner sc = new Scanner(System.in); // create scanner obj
+            List<Process> processes = readProcesses(sc); // store readProcess value into Process
+            readProcessMenu(sc, processes);
+            sc.close();
     }
     private static int readInt(Scanner sc, String prompt) {
         while (true) {
@@ -49,5 +43,35 @@ public class MainScanner {
         }
         return processes;
     }
+    private static void readProcessMenu(Scanner sc, List<Process> processes) {
+            // Loop through userChoices
+        while (true) {
+            System.out.println();
+            System.out.println("====== CPU SCHEDULING ALGORITHM ======");
+            System.out.println("[1] First-Come, First-Served (FCFS - Non-preemptive)");
+            System.out.println("[2] Shortest Job First, (SJF - Non-preemptive)");
+            System.out.println("[3] Round Robin, (RR - Preemptive with quantum slice)");
+            System.out.println("[4] Priority Scheduling, (PRI - Preemptive - with priority number)");
+            System.out.println("[5] Exit");
+            // read user input
+            int choice = readInt(sc, "Enter your choice (0-4): \t");
 
+            switch (choice) {
+                case 1 -> new FCFS().schedule(copyOf(processes));// Call FCFS
+                case 2 -> new SJF().schedule(copyOf(processes));// Call FCFS\
+                // add more cases for 3 4 and exit
+                case 4 -> {
+                    return;
+                }
+                default -> System.out.print("Invalid Choice");
+            }
+        }
+    }
+    private static List<Process> copyOf(List<Process> originalValue) {
+            List<Process> copy = new ArrayList<>();
+            for (Process p : originalValue) {
+                copy.add(new Process(p.getPid(), p.getArrivalTime(), p.getBurstTime())); // add pid, arrivalTime, burstTime
+            }
+            return copy; // return copy list
+    }
 }

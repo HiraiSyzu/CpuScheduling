@@ -86,7 +86,6 @@ public class SJF {
         double averageTurnaroundTime = sumTurnaroundTime / (double) processes.size();
 
         // Step 13: Display (print) the average time
-        System.out.print("\n===== Gantt Chart =====");
         System.out.printf("\nAverage Waiting Time: %.2f seconds%n", averageWaitingTime);
         System.out.printf("Average Turnaround Time: %.2f seconds%n", averageTurnaroundTime);
         System.out.println();
@@ -94,6 +93,7 @@ public class SJF {
     private void displayGanttChart(List<Process> processes) {
         // declare lastFinishedTime var set = 0
         int lastFinishedTime = 0;
+        System.out.print("\n===== Gantt Chart =====\n");
         // Declare a loop processes for PID, and StartTime
         for (Process p : processes) {
             System.out.printf("| %s ", p.getPid());
@@ -104,5 +104,6 @@ public class SJF {
             lastFinishedTime = p.getFinishTime();
         }
         System.out.printf("%-5d%n", lastFinishedTime);
+        System.out.println();
     }
 }
