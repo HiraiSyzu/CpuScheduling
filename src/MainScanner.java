@@ -1,5 +1,6 @@
 import model.Process;
 import scheduler.FCFS;
+import scheduler.SJF;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -12,24 +13,19 @@ public class MainScanner {
         public static void main(String[] args) {
             List<Process> processes = new ArrayList<>();
             Scanner sc = new Scanner(System.in);
-            int count = readInt(sc, "How many processes?: \t");
-            for (int i = 1; i <= count; i++) {
-                System.out.println("\nProcess " + i);
-                String pid = "P" + i;
-
-                // arrival and burst time
-                int arrival = readInt(sc, "Arrival time: \t");
-                int burst = readInt(sc, "Burst time: \t");
-                // add pid,arrival, and burst in List
-                processes.add(new Process(pid, arrival, burst));
-            }
+            // Call FCFS
             FCFS fcfs = new FCFS();
             fcfs.schedule(processes);
+
+            // Call SJF
+            SJF sjf = new SJF();
+            sjf.schedule(processes);
+
     }
     private static int readInt(Scanner sc, String prompt) {
         while (true) {
             try {
-                // Ask how many processes needed ex. P1
+                // Ask how many processes needed ex. P11
                 System.out.print(prompt);
                 return sc.nextInt();
             } catch (InputMismatchException e) {
@@ -38,4 +34,20 @@ public class MainScanner {
             }
         }
     }
+    private static List<Process> readProcesses(Scanner sc) {
+            List<Process> processes = new ArrayList<>();
+            int count = readInt(sc, "How many Processes? \t");
+        for (int i = 1; i <= count; i++) {
+            System.out.println("\nProcess " + i);
+            String pid = "P" + i;
+
+            // arrival and burst time
+            int arrival = readInt(sc, "Arrival time: \t");
+            int burst = readInt(sc, "Burst time: \t");
+            // add pid,arrival, and burst in List
+            processes.add(new Process(pid, arrival, burst));
+        }
+        return processes;
+    }
+
 }
