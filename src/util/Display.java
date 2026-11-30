@@ -55,4 +55,16 @@ public class Display {
         System.out.println(times);
         System.out.println();
     }
+    public static void displayGanttChartSlices(List<String> labels, List<Integer> times) {
+        StringBuilder bars = new StringBuilder("|");
+        StringBuilder timeRow = new StringBuilder(String.format("%-8d", 0));
+
+        for (int i = 0; i < labels.size(); i++) {
+            bars.append(String.format(" %-6s|", labels.get(i)));
+            timeRow.append(String.format("%-8s", times.get(i + 1)));
+        }
+        System.out.println("\n====== GANTT CHART ======");
+        System.out.println(bars);
+        System.out.println(timeRow);
+    }
 }

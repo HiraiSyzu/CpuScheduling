@@ -1,7 +1,7 @@
 import model.Process;
 import scheduler.FCFS;
 import scheduler.SJF;
-
+import scheduler.RR;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.util.ArrayList;
@@ -59,6 +59,10 @@ public class MainScanner {
             switch (choice) {
                 case 1 -> new FCFS().schedule(copyOf(processes));// Call FCFS
                 case 2 -> new SJF().schedule(copyOf(processes));// Call SJF
+                case 3 -> {
+                    int quantumSlice = readInt(sc, "Enter Quantum: ");
+                    new RR().schedule(copyOf(processes), quantumSlice);
+                }
                 // add more cases for 3 4 and exit
                 case 5 -> {
                     return;

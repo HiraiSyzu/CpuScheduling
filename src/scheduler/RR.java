@@ -21,6 +21,7 @@ public class RR {
         List<String> labels = new LinkedList<>(); // for Gantt Chart "P1", "P2"
         List<Integer> times = new LinkedList<>(); // Finish time of each slice
         List<Process> timeline = new LinkedList<>();
+        Process unfinished = null;
         times.add(0); // Process start at 0
         // loop for unfinished processes remain or if readyQueue not empty
         while (timeline.size() < processes.size()) {
@@ -29,8 +30,15 @@ public class RR {
                     .getArrivalTime() <= currentTime) {
                 readyQueue.add(processes.get(lastIndex++));
             }
+            if (unfinished != null) {
+                readyQueue.add(unfinished);
+                unfinished = null;
+            }
             // if nothing ready: jump to the next arrival
             if (readyQueue.isEmpty()) {
+                if (lastIndex >= processes.size()) {
+                    break;
+                }
                 currentTime = processes.get(lastIndex).getArrivalTime();
                 labels.add("Idle");
                 times.add(currentTime);
@@ -51,7 +59,7 @@ public class RR {
 
             // Finish it, or hold it for the next round
             if (leftProcesses > slice) {
-                readyQueue.add(p);
+                unfinished = p;
             } else {
                 p.setFinishTime(currentTime); // pass currentTime val to finishTime
                 p.setTurnaroundTime(currentTime - p.getArrivalTime()); // pass currentTime val and subtract to arrivalTime then pass to TurnaroundTime
@@ -59,9 +67,8 @@ public class RR {
                 timeline.add(p);
             }
         }
-        // Call Display methods
-        // Display.displayTable();
-        // Display.displayTable();
-        // Display.displayTable();
+        Display.displayTable(timeline);
+        Display.displayAverages(timeline);
+        Display.displayGanttChartSlices(labels, times);
     }
 }
